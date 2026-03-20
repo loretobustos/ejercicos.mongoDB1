@@ -1,0 +1,220 @@
+﻿Actividad 1 Loreto Bustos
+
+use biblioteca
+switched to db biblioteca
+db.createCollection("libros")
+{ ok: 1 }
+db.createCollection("usuarios")
+{ ok: 1 }
+db.biblioteca.insertOne({titulo:'100 años de soledad', autor:'Gabriel García Márquez', genero:'novela', año_edicion: '1967', disponible:'120'})
+{
+  acknowledged: true,
+  insertedId: ObjectId('69bd4268f25a0e282e38db63')
+}
+db.biblioteca.insertOne({nombre:'Loreto', email:'loretobustoscampos@gmail.com',edad:'37'})
+{
+  acknowledged: true,
+  insertedId: ObjectId('69bd42a4f25a0e282e38db64')
+}
+db.biblioteca.insertOne({titulo:'Harry Potter y la piedra filosofal', autor:'J.K. Rowling', genero:'novela', año_edicion: '1997', disponible:'35'})
+{
+  acknowledged: true,
+  insertedId: ObjectId('69bd4371f25a0e282e38db65')
+}
+db.biblioteca.insertOne({titulo:'Logia', autor:'Francisco Ortega', genero:'triller', año_edicion: '2014', disponible:'50'})
+{
+  acknowledged: true,
+  insertedId: ObjectId('69bd43b1f25a0e282e38db66')
+}
+db.biblioteca.insert({nombre:'Jorge', email:'jorgegonzalezcarmona@gmail.com',edad:'63'})
+DeprecationWarning: Collection.insert() is deprecated. Use insertOne, insertMany, or bulkWrite.
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69bd43e1f25a0e282e38db67')
+  }
+}
+db.biblioteca.insert({nombre:'Sofía', email:'sofia.luna@gmail.com',edad:'13'})
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69bd440cf25a0e282e38db68')
+  }
+}
+db.biblioteca.insertMany({nombre:'Sara', email:'saragonzalez@gmail.com',edad:'30'},{nombre:'Raquel', email:'raquel.bustos@gmail.com',edad:'28'})
+MongoInvalidArgumentError: Argument "docs" must be an array of documents
+db.biblioteca.insertMany([{nombre:'Sara', email:'saragonzalez@gmail.com',edad:'30'},{nombre:'Raquel', email:'raquel.bustos@gmail.com',edad:'28'}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69bd4529f25a0e282e38db69'),
+    '1': ObjectId('69bd4529f25a0e282e38db6a')
+  }
+}
+db.biblioteca.insertMany([{nombre:'Paulina', email:'paulinacampos@gmail.com',edad:'56'},{nombre:'Carlos', email:'carlosmarcelo@gmail.com',edad:'60'},{nombre:'Marcelino', email:'marcelino.campos@gmail.com', edad:'81'}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69bd45a8f25a0e282e38db6b'),
+    '1': ObjectId('69bd45a8f25a0e282e38db6c'),
+    '2': ObjectId('69bd45a8f25a0e282e38db6d')
+  }
+}
+db.biblioteca.find()
+{
+  _id: ObjectId('69bd4268f25a0e282e38db63'),
+  titulo: '100 años de soledad',
+  autor: 'Gabriel García Márquez',
+  genero: 'novela',
+  'año_edicion': '1967',
+  disponible: '120'
+}
+{
+  _id: ObjectId('69bd42a4f25a0e282e38db64'),
+  nombre: 'Loreto',
+  email: 'loretobustoscampos@gmail.com',
+  edad: '37'
+}
+{
+  _id: ObjectId('69bd4371f25a0e282e38db65'),
+  titulo: 'Harry Potter y la piedra filosofal',
+  autor: 'J.K. Rowling',
+  genero: 'novela',
+  'año_edicion': '1997',
+  disponible: '35'
+}
+{
+  _id: ObjectId('69bd43b1f25a0e282e38db66'),
+  titulo: 'Logia',
+  autor: 'Francisco Ortega',
+  genero: 'triller',
+  'año_edicion': '2014',
+  disponible: '50'
+}
+{
+  _id: ObjectId('69bd43e1f25a0e282e38db67'),
+  nombre: 'Jorge',
+  email: 'jorgegonzalezcarmona@gmail.com',
+  edad: '63'
+}
+{
+  _id: ObjectId('69bd440cf25a0e282e38db68'),
+  nombre: 'Sofía',
+  email: 'sofia.luna@gmail.com',
+  edad: '13'
+}
+{
+  _id: ObjectId('69bd4529f25a0e282e38db69'),
+  nombre: 'Sara',
+  email: 'saragonzalez@gmail.com',
+  edad: '30'
+}
+{
+  _id: ObjectId('69bd4529f25a0e282e38db6a'),
+  nombre: 'Raquel',
+  email: 'raquel.bustos@gmail.com',
+  edad: '28'
+}
+{
+  _id: ObjectId('69bd45a8f25a0e282e38db6b'),
+  nombre: 'Paulina',
+  email: 'paulinacampos@gmail.com',
+  edad: '56'
+}
+{
+  _id: ObjectId('69bd45a8f25a0e282e38db6c'),
+  nombre: 'Carlos',
+  email: 'carlosmarcelo@gmail.com',
+  edad: '60'
+}
+{
+  _id: ObjectId('69bd45a8f25a0e282e38db6d'),
+  nombre: 'Marcelino',
+  email: 'marcelino.campos@gmail.com',
+  edad: '81'
+}
+use biblioteca
+already on db biblioteca
+db.libros.drop()
+true
+db.usuarios.drop()
+true
+biblioteca
+
+
+
+
+
+
+Actividad 2
+
+
+use biblioteca_parte2
+switched to db biblioteca_parte2
+db.createCollection("prestamos")
+{ ok: 1 }
+db.prestamos.insert({id_prestamo: '001', fecha_inicio:'20/0372025', dias_prestamo: '5'})
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69bd48a1f25a0e282e38db6e')
+  }
+}
+db.prestamos.insert({id_prestamo: '002', fecha_inicio:'15/04/2025', dias_prestamo: '10'})
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69bd48c2f25a0e282e38db6f')
+  }
+}
+db.prestamos.insertOne({id_prestamo: '003',fecha_inicio:'05/05/2025', dias_prestamo:'4'})
+{
+  acknowledged: true,
+  insertedId: ObjectId('69bd494af25a0e282e38db70')
+}
+db.prestamos.insertMany([{id_prestamo:'004', fecha_inicio:'26/08/2025',dias_prestamo:'6'},{id_prestamo:'005', fecha_inicio:'16/07/2025',dias_prestamo:'8'},{id_prestamo:'006', fecha_inicio:'15/09/2025',dias_prestamo:'3'}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69bd49d0f25a0e282e38db71'),
+    '1': ObjectId('69bd49d0f25a0e282e38db72'),
+    '2': ObjectId('69bd49d0f25a0e282e38db73')
+  }
+}
+db.prestamos.find()
+{
+  _id: ObjectId('69bd48a1f25a0e282e38db6e'),
+  id_prestamo: '001',
+  fecha_inicio: '20/0372025',
+  dias_prestamo: '5'
+}
+{
+  _id: ObjectId('69bd48c2f25a0e282e38db6f'),
+  id_prestamo: '002',
+  fecha_inicio: '15/04/2025',
+  dias_prestamo: '10'
+}
+{
+  _id: ObjectId('69bd494af25a0e282e38db70'),
+  id_prestamo: '003',
+  fecha_inicio: '05/05/2025',
+  dias_prestamo: '4'
+}
+{
+  _id: ObjectId('69bd49d0f25a0e282e38db71'),
+  id_prestamo: '004',
+  fecha_inicio: '26/08/2025',
+  dias_prestamo: '6'
+}
+{
+  _id: ObjectId('69bd49d0f25a0e282e38db72'),
+  id_prestamo: '005',
+  fecha_inicio: '16/07/2025',
+  dias_prestamo: '8'
+}
+{
+  _id: ObjectId('69bd49d0f25a0e282e38db73'),
+  id_prestamo: '006',
+  fecha_inicio: '15/09/2025',
+  dias_prestamo: '3'
+}
